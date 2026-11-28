@@ -593,7 +593,15 @@ export function GameApp() {
 
           <div className="scoreline">
             <div className={`scoreplayer ${state?.turn === 1 ? "active" : ""}`}>
-              <span className="avatar">✿</span>
+              <span className="avatar" aria-hidden="true">
+                <svg viewBox="0 0 36 36" width="28" height="28">
+                  <circle cx="18" cy="18" r="16" fill="#f2c29b" stroke="#2a1812" strokeWidth="2.5" />
+                  <path d="M8 15 Q18 5 28 15" fill="#2a1812" />
+                  <circle cx="13" cy="18" r="2" fill="#2a1812" />
+                  <circle cx="23" cy="18" r="2" fill="#2a1812" />
+                  <path d="M14 24 Q18 27 22 24" fill="none" stroke="#2a1812" strokeWidth="2" strokeLinecap="round" />
+                </svg>
+              </span>
               <span>
                 {localGame ? "Player 2" : room?.guest_name || "Waiting for player…"}
                 <small>PLAYER TWO{!localGame && side === 1 ? " · YOU" : ""}</small>
@@ -618,7 +626,15 @@ export function GameApp() {
             </div>
             <div className={`scoreplayer right ${state?.turn === 0 ? "active" : ""}`}>
               <b>{captured[0]}</b>
-              <span className="avatar">✿</span>
+              <span className="avatar" aria-hidden="true">
+                <svg viewBox="0 0 36 36" width="28" height="28">
+                  <circle cx="18" cy="18" r="16" fill="#e6b08a" stroke="#2a1812" strokeWidth="2.5" />
+                  <path d="M7 14 Q18 6 29 14" fill="#d8cfc8" stroke="#2a1812" strokeWidth="1.5" />
+                  <circle cx="13" cy="18" r="2" fill="#2a1812" />
+                  <circle cx="23" cy="18" r="2" fill="#2a1812" />
+                  <path d="M13 24 Q18 26 23 24" fill="none" stroke="#2a1812" strokeWidth="2" strokeLinecap="round" />
+                </svg>
+              </span>
               <span>
                 {localGame ? localGame.players[0].name : room?.host_name}
                 <small>PLAYER ONE{!localGame && side === 0 ? " · YOU" : ""}</small>
