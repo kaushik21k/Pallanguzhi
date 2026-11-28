@@ -18,7 +18,7 @@ class SoundEngine {
     return this.ctx;
   }
 
-  /** Soft wooden tap when a seed drops into a pit */
+  /** Soft wooden tap when a seed drops into a pit, with slight pitch & volume variation */
   playSow(pitchOffset = 0) {
     const ctx = this.getContext();
     if (!ctx) return;
@@ -26,10 +26,12 @@ class SoundEngine {
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = "triangle";
-    const baseFreq = 320 + (pitchOffset % 6) * 28;
+    const jitter = (Math.random() - 0.5) * 32;
+    const baseFreq = 310 + (pitchOffset % 6) * 24 + jitter;
+    const vol = 0.12 + Math.random() * 0.05;
     osc.frequency.setValueAtTime(baseFreq, now);
-    osc.frequency.exponentialRampToValueAtTime(140, now + 0.055);
-    gain.gain.setValueAtTime(0.16, now);
+    osc.frequency.exponentialRampToValueAtTime(130, now + 0.055);
+    gain.gain.setValueAtTime(vol, now);
     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
     osc.connect(gain);
     gain.connect(ctx.destination);
