@@ -1,0 +1,6 @@
+import {body,fail,json,playerSchema} from "@/lib/api";
+import {serviceDb} from "@/lib/supabase/admin";
+import {emptyGame} from "@/lib/game/engine";
+import {z} from "zod";
+const schema=z.object({code:z.string().trim().toUpperCase().length(8),player:playerSchema});
+export async function POST(req:Request){try{const {code,player}=await body(req,schema);const db=serviceDb();const {data:r,error}=await db.from("rooms").select("*").eq("code",code).gt("expires_at",new Date().toISOString()).maybeSingle();if(error)throw error;if(!r)throw Error("Room not found or expired.");if(r.host_id===player.id||r.guest_id===player.id)return json({room:r});if(r.status!=="waiting"||r.guest_id)throw Error("This room is already full.");const state={...emptyGame([{id:r.host_id,name:r.host_name},{id:player.id,name:player.name}]),status:"playing" as const};const {data,error:u}=await db.from("rooms").update({guest_id:player.id,guest_name:player.name,status:"playing",game_state:state,heartbeat_guest:new Date().toISOString(),updated_at:new Date().toISOString()}).eq("id",r.id).eq("status","waiting").is("guest_id",null).select("*").maybeSingle();if(u)throw u;if(!data)throw Error("Room was just filled. Try another code.");return json({room:data})}catch(e){return fail(e)}}

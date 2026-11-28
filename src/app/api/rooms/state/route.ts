@@ -1,0 +1,3 @@
+import {NextResponse} from "next/server";
+import {serviceDb} from "@/lib/supabase/admin";
+export async function GET(req:Request){try{const code=new URL(req.url).searchParams.get("code");if(!code)throw Error("Room code is required.");const {data,error}=await serviceDb().from("rooms").select("id,code,visibility,status,game_state,host_id,guest_id,host_name,guest_name,version,expires_at").eq("code",code.toUpperCase()).gt("expires_at",new Date().toISOString()).maybeSingle();if(error)throw error;if(!data)return NextResponse.json({error:"Room not found or expired."},{status:404});return NextResponse.json({room:data})}catch(e){return NextResponse.json({error:e instanceof Error?e.message:"Unable to load room."},{status:400})}}
