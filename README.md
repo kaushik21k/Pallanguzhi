@@ -2,6 +2,8 @@
 
 Pallanguzhi Online is a Next.js 15 browser game for the traditional South Indian mancala game Pallanguzhi. It includes local pass-and-play, a five-level computer opponent, private invite rooms, public 1-v-1 matchmaking, and a project-selected set of five-seed rules.
 
+**Play online:** [pallanguzhi.vercel.app](https://pallanguzhi.vercel.app)
+
 ## Features
 
 - 14-pit, 70-seed five-seed game setup
