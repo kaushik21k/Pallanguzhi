@@ -11,7 +11,7 @@ export async function POST(req: Request) {
   try {
     const maint = checkMaintenance(req);
     if (maint) return maint;
-    const rl = checkRateLimit(req, "heartbeat", 120);
+    const rl = await checkRateLimit(req, "heartbeat", 120);
     if (rl) return rl;
     if (!verifyCsrf(req)) return NextResponse.json({ error: "Forbidden." }, { status: 403 });
     const { code } = await body(req, schema);

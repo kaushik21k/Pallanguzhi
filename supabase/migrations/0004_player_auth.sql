@@ -8,4 +8,5 @@ update public.rooms
 set status = 'abandoned',
     expires_at = now(),
     updated_at = now()
-where host_token_hash is null;
+where host_token_hash is null
+  and (status <> 'abandoned' or expires_at > now());

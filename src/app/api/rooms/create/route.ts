@@ -15,7 +15,7 @@ export async function POST(req: Request) {
   try {
     const maint = checkMaintenance(req);
     if (maint) return maint;
-    const rl = checkRateLimit(req, "create", 20);
+    const rl = await checkRateLimit(req, "create", 20);
     if (rl) return rl;
     if (!verifyCsrf(req)) return NextResponse.json({ error: "Forbidden." }, { status: 403 });
     const { player } = await body(req, schema);
@@ -23,26 +23,38 @@ export async function POST(req: Request) {
     const hostId = crypto.randomUUID();
     const token = generateToken();
     const tokenHash = hashToken(token);
-    const code = crypto.randomBytes(4).toString("hex").toUpperCase();
     const game = emptyGame([{ id: hostId, name: player.name }, null]);
 
-    const { data, error } = await db
-      .from("rooms")
-      .insert({
-        code,
-        visibility: "private",
-        status: "waiting",
-        game_state: game,
-        host_id: hostId,
-        host_name: player.name,
-        host_token_hash: tokenHash,
-        heartbeat_host: new Date().toISOString(),
-      })
-      .select("*")
-      .single();
+    let created: RoomRow | null = null;
+    let code = "";
+    for (let attempt = 0; attempt < 5; attempt++) {
+      code = crypto.randomBytes(4).toString("hex").toUpperCase();
+      const { data, error } = await db
+        .from("rooms")
+        .insert({
+          code,
+          visibility: "private",
+          status: "waiting",
+          game_state: game,
+          host_id: hostId,
+          host_name: player.name,
+          host_token_hash: tokenHash,
+          heartbeat_host: new Date().toISOString(),
+        })
+        .select("*")
+        .single();
 
-    if (error) throw error;
-    const res = NextResponse.json({ room: sanitizeRoom(data as RoomRow, 0) });
+      if (!error && data) {
+        created = data as RoomRow;
+        break;
+      }
+      if (error && (error as { code?: string }).code !== "23505") {
+        throw error;
+      }
+    }
+
+    if (!created) throw new Error("Unable to allocate unique room code.");
+    const res = NextResponse.json({ room: sanitizeRoom(created, 0) });
     setAuthCookie(res, code, token);
     return res;
   } catch (e) {

@@ -1,0 +1,755 @@
+
+> pallanguzhi-online@1.0.0 dev
+> next dev --hostname 127.0.0.1 --port 3000
+
+   ▲ Next.js 15.5.29
+   - Local:        http://127.0.0.1:3000
+   - Network:      http://127.0.0.1:3000
+   - Environments: .env.local
+
+ ✓ Starting...
+ ✓ Ready in 6.1s
+ ○ Compiling / ...
+ ✓ Compiled / in 8.4s (2113 modules)
+ ✓ Compiled in 1740ms (1000 modules)
+ GET / 200 in 252ms
+ GET / 200 in 418ms
+ GET / 200 in 352ms
+ ○ Compiling /api/rooms/matchmake ...
+ ✓ Compiled /api/rooms/matchmake in 2.7s (2267 modules)
+ POST /api/rooms/matchmake 200 in 6006ms
+ POST /api/rooms/matchmake 200 in 1135ms
+ ✓ Compiled in 3.1s (2114 modules)
+ ✓ Compiled in 1508ms (1001 modules)
+ GET / 200 in 1529ms
+ GET / 200 in 1568ms
+ ✓ Compiled in 768ms (1001 modules)
+ GET / 200 in 821ms
+ GET / 200 in 806ms
+ ✓ Compiled in 575ms (1001 modules)
+ GET / 200 in 903ms
+ GET / 200 in 916ms
+ ✓ Compiled in 646ms (1001 modules)
+ GET / 200 in 873ms
+ GET / 200 in 875ms
+ ✓ Compiled in 882ms (1001 modules)
+ GET / 200 in 879ms
+ GET / 200 in 887ms
+ ✓ Compiled in 866ms (1001 modules)
+ GET / 200 in 1058ms
+ GET / 200 in 1064ms
+ ✓ Compiled in 762ms (1001 modules)
+ ✓ Compiled in 597ms (1001 modules)
+ GET / 200 in 663ms
+ GET / 200 in 666ms
+ ✓ Compiled in 617ms (1001 modules)
+ GET / 200 in 683ms
+ GET / 200 in 689ms
+ ✓ Compiled in 630ms (1001 modules)
+ GET / 200 in 659ms
+ GET / 200 in 656ms
+ ✓ Compiled in 481ms (1001 modules)
+ ✓ Compiled in 605ms (1001 modules)
+ GET / 200 in 1086ms
+ GET / 200 in 1094ms
+ ✓ Compiled in 602ms (1001 modules)
+ GET / 200 in 683ms
+ GET / 200 in 678ms
+ ✓ Compiled in 608ms (1001 modules)
+ GET / 200 in 651ms
+ GET / 200 in 661ms
+ ✓ Compiled in 606ms (1001 modules)
+ GET / 200 in 647ms
+ GET / 200 in 658ms
+ ✓ Compiled in 630ms (1001 modules)
+ GET / 200 in 685ms
+ GET / 200 in 670ms
+ ✓ Compiled in 622ms (1001 modules)
+ GET / 200 in 886ms
+ GET / 200 in 891ms
+ ✓ Compiled in 577ms (1001 modules)
+ GET / 200 in 929ms
+ GET / 200 in 933ms
+ ✓ Compiled in 685ms (1001 modules)
+ GET / 200 in 899ms
+ GET / 200 in 906ms
+ ✓ Compiled in 676ms (1001 modules)
+ GET / 200 in 681ms
+ GET / 200 in 692ms
+ ✓ Compiled in 651ms (1001 modules)
+ ✓ Compiled in 667ms (1001 modules)
+ GET / 200 in 725ms
+ GET / 200 in 738ms
+ ✓ Compiled in 661ms (1001 modules)
+ GET / 200 in 692ms
+ GET / 200 in 696ms
+ ✓ Compiled in 495ms (1001 modules)
+ GET / 200 in 1089ms
+ GET / 200 in 1090ms
+ ✓ Compiled in 637ms (1001 modules)
+ GET / 200 in 689ms
+ ✓ Compiled in 644ms (1001 modules)
+ GET / 200 in 715ms
+ ✓ Compiled in 621ms (1001 modules)
+ GET / 200 in 688ms
+ GET / 200 in 710ms
+ ✓ Compiled in 655ms (1001 modules)
+ GET / 200 in 696ms
+ GET / 200 in 698ms
+ ○ Compiling /_error ...
+ ✓ Compiled /_error in 3.9s (2471 modules)
+ GET / 500 in 5045ms
+ GET / 500 in 5044ms
+ ✓ Compiled in 1048ms (1154 modules)
+ GET / 200 in 877ms
+ GET / 200 in 879ms
+ ✓ Compiled in 903ms (1154 modules)
+ GET / 200 in 1118ms
+ GET / 200 in 1129ms
+ ✓ Compiled in 1091ms (1154 modules)
+ GET / 200 in 608ms
+ GET / 200 in 619ms
+ ✓ Compiled in 608ms (1154 modules)
+ GET / 200 in 655ms
+ GET / 200 in 659ms
+ ✓ Compiled in 570ms (1154 modules)
+ GET / 200 in 647ms
+ GET / 200 in 652ms
+ ✓ Compiled in 644ms (1154 modules)
+ GET / 200 in 641ms
+ GET / 200 in 642ms
+ ✓ Compiled in 588ms (1154 modules)
+ GET / 200 in 707ms
+ GET / 200 in 708ms
+ ✓ Compiled in 763ms (1154 modules)
+ GET / 200 in 717ms
+ GET / 200 in 723ms
+ ✓ Compiled in 609ms (1154 modules)
+ GET / 200 in 564ms
+ GET / 200 in 571ms
+ ✓ Compiled in 568ms (1154 modules)
+ GET / 200 in 613ms
+ GET / 200 in 606ms
+ ✓ Compiled in 578ms (1154 modules)
+ GET / 200 in 650ms
+ GET / 200 in 657ms
+ ✓ Compiled in 658ms (1154 modules)
+ GET / 200 in 798ms
+ GET / 200 in 842ms
+ ✓ Compiled in 631ms (1154 modules)
+ GET / 200 in 866ms
+ GET / 200 in 868ms
+ ✓ Compiled in 643ms (1154 modules)
+ GET / 200 in 648ms
+ GET / 200 in 661ms
+ ✓ Compiled in 862ms (1154 modules)
+ GET / 200 in 784ms
+ GET / 200 in 792ms
+ ✓ Compiled in 739ms (1154 modules)
+ GET / 200 in 769ms
+ GET / 200 in 774ms
+ ✓ Compiled in 588ms (1154 modules)
+ GET / 200 in 582ms
+ GET / 200 in 588ms
+ ✓ Compiled in 472ms (1154 modules)
+ GET / 200 in 592ms
+ GET / 200 in 592ms
+ ✓ Compiled in 544ms (1154 modules)
+ GET / 200 in 732ms
+ GET / 200 in 763ms
+ ✓ Compiled in 581ms (1154 modules)
+ GET / 200 in 627ms
+ GET / 200 in 651ms
+ ✓ Compiled in 602ms (1154 modules)
+ GET / 200 in 608ms
+ GET / 200 in 616ms
+ ✓ Compiled in 602ms (1154 modules)
+ GET / 200 in 675ms
+ GET / 200 in 833ms
+ ✓ Compiled in 681ms (1154 modules)
+ GET / 200 in 648ms
+ GET / 200 in 661ms
+ ✓ Compiled in 872ms (1154 modules)
+ GET / 200 in 782ms
+ GET / 200 in 795ms
+ ✓ Compiled in 639ms (1154 modules)
+ GET / 200 in 642ms
+ GET / 200 in 643ms
+ ✓ Compiled in 637ms (1154 modules)
+ GET / 200 in 696ms
+ GET / 200 in 702ms
+ ✓ Compiled in 676ms (1154 modules)
+ GET / 200 in 740ms
+ GET / 200 in 750ms
+ ✓ Compiled in 505ms (1154 modules)
+ GET / 200 in 656ms
+ GET / 200 in 676ms
+ ✓ Compiled in 826ms (1154 modules)
+ GET / 200 in 736ms
+ GET / 200 in 739ms
+ ✓ Compiled in 616ms (1154 modules)
+ GET / 200 in 658ms
+ GET / 200 in 653ms
+ ✓ Compiled in 579ms (1154 modules)
+ GET / 200 in 603ms
+ GET / 200 in 599ms
+ GET / 200 in 842ms
+ GET / 200 in 845ms
+ ✓ Compiled in 4.2s (2471 modules)
+ GET / 200 in 3947ms
+ GET / 200 in 3959ms
+ GET / 200 in 170ms
+ GET / 200 in 178ms
+ GET / 200 in 397ms
+ GET / 200 in 406ms
+ GET / 200 in 403ms
+ GET / 200 in 398ms
+ GET / 200 in 199ms
+ GET / 200 in 203ms
+ GET / 200 in 212ms
+ GET / 200 in 223ms
+ GET / 200 in 207ms
+ GET / 200 in 208ms
+ GET / 200 in 1368ms
+ GET / 200 in 1367ms
+ ✓ Compiled in 2.9s (2471 modules)
+ ✓ Compiled in 595ms (1154 modules)
+ ✓ Compiled in 537ms (1154 modules)
+ ✓ Compiled in 523ms (1154 modules)
+ ✓ Compiled in 493ms (1154 modules)
+ ✓ Compiled in 517ms (1154 modules)
+ ✓ Compiled in 506ms (1154 modules)
+ ✓ Compiled in 463ms (1154 modules)
+ ✓ Compiled in 521ms (1154 modules)
+ ✓ Compiled in 815ms (1154 modules)
+ GET / 200 in 816ms
+ ✓ Compiled in 635ms (1154 modules)
+ GET / 200 in 645ms
+ ✓ Compiled in 573ms (1154 modules)
+ GET / 200 in 596ms
+ ✓ Compiled in 562ms (1154 modules)
+ GET / 200 in 596ms
+ GET / 200 in 711ms
+ ✓ Compiled in 684ms (1154 modules)
+ GET / 200 in 697ms
+ ✓ Compiled in 694ms (1154 modules)
+ GET / 200 in 698ms
+ GET / 200 in 725ms
+ ✓ Compiled in 566ms (1154 modules)
+ GET / 200 in 585ms
+ GET / 200 in 561ms
+ ✓ Compiled in 565ms (1154 modules)
+ GET / 200 in 588ms
+ GET / 200 in 575ms
+ ✓ Compiled in 652ms (1154 modules)
+ GET / 200 in 694ms
+ GET / 200 in 821ms
+ GET / 200 in 721ms
+ ✓ Compiled in 753ms (1154 modules)
+ ✓ Compiled in 545ms (1154 modules)
+ GET / 200 in 564ms
+ GET / 200 in 625ms
+ ✓ Compiled in 607ms (1154 modules)
+ GET / 200 in 625ms
+ ✓ Compiled in 518ms (1154 modules)
+ GET / 200 in 539ms
+ ✓ Compiled in 504ms (1154 modules)
+ GET / 200 in 522ms
+ ✓ Compiled in 670ms (1154 modules)
+ GET / 200 in 696ms
+ GET / 200 in 698ms
+ ✓ Compiled in 592ms (1154 modules)
+ GET / 200 in 613ms
+ GET / 200 in 582ms
+ ✓ Compiled in 628ms (1154 modules)
+ GET / 200 in 649ms
+ GET / 200 in 648ms
+ ✓ Compiled in 588ms (1154 modules)
+ GET / 200 in 626ms
+ GET / 200 in 625ms
+ ✓ Compiled in 593ms (1154 modules)
+ GET / 200 in 626ms
+ GET / 200 in 718ms
+ ✓ Compiled in 600ms (1154 modules)
+ GET / 200 in 586ms
+ ✓ Compiled in 570ms (1154 modules)
+ GET / 200 in 581ms
+ GET / 200 in 581ms
+ ✓ Compiled in 629ms (1154 modules)
+ GET / 200 in 650ms
+ GET / 200 in 631ms
+ ✓ Compiled in 567ms (1154 modules)
+ GET / 200 in 599ms
+ GET / 200 in 589ms
+ ✓ Compiled in 602ms (1154 modules)
+ GET / 200 in 619ms
+ GET / 200 in 612ms
+ ✓ Compiled in 542ms (1154 modules)
+ GET / 200 in 615ms
+ GET / 200 in 575ms
+ ✓ Compiled in 612ms (1154 modules)
+ GET / 200 in 653ms
+ GET / 200 in 591ms
+ ✓ Compiled in 580ms (1154 modules)
+ GET / 200 in 592ms
+ GET / 200 in 445ms
+ ✓ Compiled in 573ms (1154 modules)
+ GET / 200 in 625ms
+ GET / 200 in 616ms
+ ✓ Compiled in 672ms (1154 modules)
+ GET / 200 in 602ms
+ ✓ Compiled in 589ms (1154 modules)
+ GET / 200 in 600ms
+ GET / 200 in 606ms
+ ✓ Compiled in 656ms (1154 modules)
+ GET / 200 in 683ms
+ GET / 200 in 673ms
+ ✓ Compiled in 937ms (1154 modules)
+ GET / 200 in 958ms
+ GET / 200 in 967ms
+ ✓ Compiled in 553ms (1154 modules)
+ GET / 200 in 641ms
+ GET / 200 in 626ms
+ ✓ Compiled in 664ms (1154 modules)
+ GET / 200 in 616ms
+ ✓ Compiled in 623ms (1154 modules)
+ GET / 200 in 650ms
+ ✓ Compiled in 667ms (1154 modules)
+ GET / 200 in 685ms
+ ✓ Compiled in 737ms (1154 modules)
+ GET / 200 in 772ms
+ ✓ Compiled in 689ms (1154 modules)
+ GET / 200 in 713ms
+ ✓ Compiled in 512ms (1154 modules)
+ GET / 200 in 526ms
+ ✓ Compiled in 550ms (1154 modules)
+ GET / 200 in 580ms
+ GET / 200 in 628ms
+ ✓ Compiled in 532ms (1154 modules)
+ GET / 200 in 524ms
+ ✓ Compiled in 471ms (1154 modules)
+ GET / 200 in 492ms
+ ✓ Compiled in 514ms (1154 modules)
+ GET / 200 in 526ms
+ ✓ Compiled in 518ms (1154 modules)
+ GET / 200 in 554ms
+ ✓ Compiled in 472ms (1154 modules)
+ GET / 200 in 486ms
+ ✓ Compiled in 509ms (1154 modules)
+ GET / 200 in 521ms
+ ✓ Compiled in 488ms (1154 modules)
+ GET / 200 in 525ms
+ ✓ Compiled in 613ms (1154 modules)
+ GET / 200 in 631ms
+ ✓ Compiled in 520ms (1154 modules)
+ GET / 200 in 543ms
+ ✓ Compiled in 524ms (1154 modules)
+ GET / 200 in 536ms
+ ✓ Compiled in 544ms (1154 modules)
+ GET / 200 in 560ms
+ ✓ Compiled in 523ms (1154 modules)
+ GET / 200 in 539ms
+ GET / 200 in 645ms
+ GET / 200 in 504ms
+ ✓ Compiled in 530ms (1154 modules)
+ ✓ Compiled in 309ms (1154 modules)
+ ✓ Compiled in 499ms (1154 modules)
+ GET / 200 in 671ms
+ GET / 200 in 678ms
+ ✓ Compiled in 623ms (1154 modules)
+ GET / 200 in 574ms
+ ✓ Compiled in 586ms (1154 modules)
+ GET / 200 in 954ms
+ GET / 200 in 774ms
+ ✓ Compiled in 717ms (1154 modules)
+ GET / 200 in 587ms
+ ✓ Compiled in 596ms (1154 modules)
+ GET / 200 in 594ms
+ GET / 200 in 570ms
+ ✓ Compiled in 524ms (1154 modules)
+ GET / 200 in 542ms
+ ✓ Compiled in 592ms (1154 modules)
+ GET / 200 in 692ms
+ GET / 200 in 757ms
+ ✓ Compiled in 3.1s (2471 modules)
+ GET / 200 in 2255ms
+ GET / 500 in 3667ms
+ GET / 200 in 317ms
+ GET / 200 in 192ms
+ GET / 200 in 300ms
+ GET / 200 in 165ms
+ GET / 200 in 742ms
+ GET / 200 in 726ms
+ GET / 200 in 95ms
+ GET / 200 in 94ms
+ GET / 200 in 96ms
+ GET / 200 in 81ms
+ GET / 200 in 94ms
+ GET / 200 in 81ms
+ GET / 200 in 86ms
+ GET / 200 in 67ms
+ GET / 200 in 74ms
+ GET / 200 in 80ms
+ GET / 200 in 104ms
+ GET / 200 in 88ms
+ GET / 200 in 93ms
+ GET / 200 in 102ms
+ GET / 200 in 91ms
+ GET / 200 in 95ms
+ GET / 200 in 73ms
+ GET / 200 in 127ms
+ GET / 200 in 70ms
+ GET / 200 in 83ms
+ GET / 200 in 71ms
+ GET / 200 in 84ms
+ GET / 200 in 87ms
+ GET / 200 in 97ms
+ GET / 200 in 92ms
+ GET / 200 in 78ms
+ GET / 200 in 77ms
+ GET / 200 in 80ms
+ ✓ Compiled in 3.6s (2370 modules)
+ ✓ Compiled in 1291ms (1153 modules)
+ GET / 200 in 1306ms
+ GET / 200 in 1292ms
+ ✓ Compiled in 628ms (1153 modules)
+ GET / 200 in 656ms
+ ✓ Compiled in 560ms (1153 modules)
+ GET / 200 in 563ms
+ ✓ Compiled in 587ms (1153 modules)
+ GET / 200 in 651ms
+ GET / 200 in 576ms
+ ✓ Compiled in 562ms (1153 modules)
+ GET / 200 in 602ms
+ GET / 200 in 808ms
+ ✓ Compiled in 720ms (1153 modules)
+ GET / 200 in 712ms
+ ✓ Compiled in 722ms (1153 modules)
+ GET / 200 in 748ms
+ GET / 200 in 753ms
+ ✓ Compiled in 608ms (1153 modules)
+ GET / 200 in 680ms
+ ✓ Compiled in 619ms (1153 modules)
+ GET / 200 in 899ms
+ GET / 200 in 913ms
+ ✓ Compiled in 584ms (1153 modules)
+ GET / 200 in 626ms
+ GET / 200 in 588ms
+ ✓ Compiled in 579ms (1153 modules)
+ GET / 200 in 588ms
+ GET / 200 in 606ms
+ ✓ Compiled in 566ms (1153 modules)
+ GET / 200 in 567ms
+ GET / 200 in 579ms
+ ✓ Compiled in 542ms (1153 modules)
+ GET / 200 in 753ms
+ GET / 200 in 762ms
+ ✓ Compiled in 558ms (1153 modules)
+ GET / 200 in 580ms
+ GET / 200 in 584ms
+ ✓ Compiled in 547ms (1153 modules)
+ ✓ Compiled in 575ms (1153 modules)
+ GET / 200 in 644ms
+ GET / 200 in 649ms
+ ✓ Compiled in 548ms (1153 modules)
+ GET / 200 in 586ms
+ GET / 200 in 733ms
+ ✓ Compiled in 622ms (1153 modules)
+ GET / 200 in 628ms
+ GET / 200 in 569ms
+ GET / 200 in 548ms
+ ✓ Compiled in 539ms (1153 modules)
+ ✓ Compiled in 605ms (1153 modules)
+ GET / 200 in 638ms
+ GET / 200 in 703ms
+ ✓ Compiled in 723ms (1153 modules)
+ GET / 200 in 743ms
+ GET / 200 in 747ms
+ ✓ Compiled in 551ms (1153 modules)
+ GET / 200 in 574ms
+ GET / 200 in 552ms
+ ✓ Compiled in 526ms (1153 modules)
+ GET / 200 in 562ms
+ GET / 200 in 563ms
+ ✓ Compiled in 504ms (1153 modules)
+ GET / 200 in 543ms
+ GET / 200 in 514ms
+ ✓ Compiled in 604ms (1153 modules)
+ GET / 200 in 644ms
+ GET / 200 in 629ms
+ ✓ Compiled in 553ms (1153 modules)
+ GET / 200 in 590ms
+ GET / 200 in 582ms
+ ✓ Compiled in 517ms (1153 modules)
+ GET / 200 in 547ms
+ ✓ Compiled in 521ms (1153 modules)
+ GET / 200 in 623ms
+ GET / 200 in 778ms
+ ✓ Compiled in 589ms (1153 modules)
+ GET / 200 in 587ms
+ GET / 200 in 499ms
+ ✓ Compiled in 522ms (1153 modules)
+ GET / 200 in 795ms
+ GET / 200 in 697ms
+ ✓ Compiled in 633ms (1153 modules)
+ GET / 200 in 879ms
+ GET / 200 in 651ms
+ ✓ Compiled in 648ms (1153 modules)
+ GET / 200 in 1072ms
+ ✓ Compiled in 1082ms (1153 modules)
+ GET / 200 in 1171ms
+ GET / 200 in 911ms
+ ✓ Compiled in 611ms (1153 modules)
+ GET / 200 in 654ms
+ ✓ Compiled in 637ms (1153 modules)
+ GET / 200 in 710ms
+ GET / 200 in 619ms
+ ✓ Compiled in 584ms (1153 modules)
+ GET / 200 in 628ms
+ GET / 200 in 752ms
+ ✓ Compiled in 625ms (1153 modules)
+ GET / 200 in 760ms
+ GET / 200 in 943ms
+ GET / 200 in 595ms
+ GET / 200 in 356ms
+ ✓ Compiled in 2.4s (2370 modules)
+ GET / 200 in 2103ms
+ GET / 200 in 2041ms
+ GET / 200 in 108ms
+ GET / 200 in 115ms
+ GET / 200 in 123ms
+ GET / 200 in 125ms
+ GET / 200 in 74ms
+ GET / 200 in 80ms
+ GET / 200 in 105ms
+ GET / 200 in 74ms
+ GET / 200 in 64ms
+ GET / 200 in 51ms
+ ✓ Compiled in 1935ms (1153 modules)
+ ✓ Compiled in 903ms (1153 modules)
+ GET / 200 in 964ms
+ GET / 200 in 972ms
+ ✓ Compiled in 840ms (1153 modules)
+ GET / 200 in 864ms
+ GET / 200 in 824ms
+ ✓ Compiled in 798ms (1153 modules)
+ GET / 200 in 834ms
+ GET / 200 in 805ms
+ ✓ Compiled in 814ms (1153 modules)
+ GET / 200 in 934ms
+ GET / 200 in 895ms
+ ✓ Compiled in 848ms (1153 modules)
+ GET / 200 in 962ms
+ GET / 200 in 858ms
+ ✓ Compiled in 817ms (1153 modules)
+ GET / 200 in 854ms
+ GET / 200 in 1078ms
+ ✓ Compiled in 839ms (1153 modules)
+ GET / 200 in 1166ms
+ GET / 200 in 918ms
+ ✓ Compiled in 814ms (1153 modules)
+ GET / 200 in 1168ms
+ GET / 200 in 1405ms
+ ✓ Compiled in 1381ms (1153 modules)
+ GET / 200 in 1451ms
+ ✓ Compiled in 943ms (1153 modules)
+ GET / 200 in 1050ms
+ GET / 200 in 1115ms
+ ✓ Compiled in 748ms (1153 modules)
+ GET / 200 in 1082ms
+ GET / 200 in 891ms
+ ✓ Compiled in 847ms (1153 modules)
+ GET / 200 in 917ms
+ GET / 200 in 926ms
+ ✓ Compiled in 871ms (1153 modules)
+ GET / 200 in 910ms
+ ✓ Compiled in 862ms (1153 modules)
+ GET / 200 in 931ms
+ GET / 200 in 1125ms
+ ✓ Compiled in 885ms (1153 modules)
+ GET / 200 in 979ms
+ GET / 200 in 912ms
+ ✓ Compiled in 854ms (1153 modules)
+ GET / 200 in 884ms
+ ✓ Compiled in 802ms (1153 modules)
+ GET / 200 in 897ms
+ GET / 200 in 918ms
+ ✓ Compiled in 855ms (1153 modules)
+ GET / 200 in 897ms
+ GET / 200 in 846ms
+ ✓ Compiled in 797ms (1153 modules)
+ GET / 200 in 826ms
+ GET / 200 in 797ms
+ ✓ Compiled in 1034ms (1153 modules)
+ GET / 200 in 1026ms
+ GET / 200 in 1081ms
+ GET / 200 in 1310ms
+ ○ Compiling /_error ...
+ ✓ Compiled /_error in 8.1s (2471 modules)
+ GET / 200 in 5443ms
+ GET / 500 in 9010ms
+ GET / 200 in 274ms
+ GET / 200 in 262ms
+ GET / 200 in 251ms
+ GET / 200 in 163ms
+ GET / 200 in 802ms
+ ✓ Compiled in 3s (2344 modules)
+ ✓ Compiled in 1100ms (1139 modules)
+ GET / 200 in 1129ms
+ GET / 200 in 1837ms
+ ✓ Compiled in 1790ms (1139 modules)
+ GET / 200 in 1889ms
+ ✓ Compiled in 544ms (1139 modules)
+ ✓ Compiled in 551ms (1139 modules)
+ ✓ Compiled in 523ms (1139 modules)
+ ✓ Compiled in 514ms (1139 modules)
+ ✓ Compiled in 496ms (1139 modules)
+ ✓ Compiled in 589ms (1139 modules)
+ ✓ Compiled in 501ms (1139 modules)
+ ✓ Compiled in 524ms (1139 modules)
+ GET / 200 in 1783ms
+ ✓ Compiled in 1533ms (1139 modules)
+ ✓ Compiled in 1123ms (1139 modules)
+ ✓ Compiled in 718ms (1139 modules)
+ GET / 200 in 1380ms
+ ✓ Compiled in 1021ms (1139 modules)
+ ✓ Compiled in 517ms (1139 modules)
+ ✓ Compiled in 574ms (1139 modules)
+ ✓ Compiled in 512ms (1139 modules)
+ ✓ Compiled in 481ms (1139 modules)
+ ✓ Compiled in 498ms (1139 modules)
+ ✓ Compiled in 518ms (1139 modules)
+ ✓ Compiled in 2.1s (2344 modules)
+ GET / 200 in 2106ms
+ ✓ Compiled in 2.6s (1139 modules)
+ ✓ Compiled in 668ms (1139 modules)
+ GET / 200 in 1124ms
+ ✓ Compiled in 867ms (1139 modules)
+ ✓ Compiled in 609ms (1139 modules)
+ ✓ Compiled in 595ms (1139 modules)
+ ✓ Compiled in 619ms (1139 modules)
+ ✓ Compiled in 639ms (1139 modules)
+ GET / 200 in 682ms
+ ✓ Compiled in 683ms (1139 modules)
+ GET / 200 in 735ms
+ ✓ Compiled in 639ms (1139 modules)
+ GET / 200 in 656ms
+ ✓ Compiled in 496ms (1139 modules)
+ GET / 200 in 781ms
+ ✓ Compiled in 600ms (1139 modules)
+ GET / 200 in 675ms
+ ✓ Compiled in 616ms (1139 modules)
+ GET / 200 in 959ms
+ ✓ Compiled in 765ms (1139 modules)
+ GET / 200 in 616ms
+ ✓ Compiled in 580ms (1139 modules)
+ ✓ Compiled in 628ms (1139 modules)
+ GET / 200 in 690ms
+ ✓ Compiled in 1136ms (1139 modules)
+ GET / 200 in 1160ms
+ ✓ Compiled in 585ms (1139 modules)
+ GET / 200 in 617ms
+ ✓ Compiled in 502ms (1139 modules)
+ GET / 200 in 1031ms
+ ✓ Compiled in 580ms (1139 modules)
+ GET / 200 in 798ms
+ GET / 200 in 625ms
+ ✓ Compiled in 579ms (1139 modules)
+ GET / 200 in 633ms
+ GET / 200 in 616ms
+ ✓ Compiled in 575ms (1139 modules)
+ ✓ Compiled in 895ms (1139 modules)
+ GET / 200 in 959ms
+ GET / 200 in 714ms
+ ✓ Compiled in 518ms (1139 modules)
+ GET / 200 in 532ms
+ ✓ Compiled in 559ms (1139 modules)
+ GET / 200 in 577ms
+ GET / 200 in 608ms
+ ✓ Compiled in 578ms (1139 modules)
+ GET / 200 in 605ms
+ GET / 200 in 581ms
+ ✓ Compiled in 471ms (1139 modules)
+ GET / 200 in 927ms
+ ✓ Compiled in 488ms (1139 modules)
+ GET / 200 in 766ms
+ ✓ Compiled in 627ms (1139 modules)
+ GET / 200 in 718ms
+ ✓ Compiled in 554ms (1139 modules)
+ GET / 200 in 651ms
+ GET / 200 in 782ms
+ ✓ Compiled in 583ms (1139 modules)
+ GET / 200 in 556ms
+ ✓ Compiled in 590ms (1139 modules)
+ GET / 200 in 605ms
+ GET / 200 in 596ms
+ ✓ Compiled in 556ms (1139 modules)
+ GET / 200 in 612ms
+ GET / 200 in 642ms
+ ✓ Compiled in 551ms (1139 modules)
+ GET / 200 in 558ms
+ ✓ Compiled in 716ms (1139 modules)
+ GET / 200 in 738ms
+ GET / 200 in 722ms
+ ✓ Compiled in 666ms (1139 modules)
+ GET / 200 in 713ms
+ GET / 200 in 685ms
+ ✓ Compiled in 485ms (1139 modules)
+ GET / 200 in 588ms
+ GET / 200 in 635ms
+ ✓ Compiled in 642ms (1139 modules)
+ GET / 200 in 625ms
+ ✓ Compiled in 539ms (1139 modules)
+ GET / 200 in 837ms
+ GET / 200 in 813ms
+ ✓ Compiled in 567ms (1139 modules)
+ GET / 200 in 559ms
+ ✓ Compiled in 562ms (1139 modules)
+ GET / 200 in 698ms
+ GET / 200 in 729ms
+ ✓ Compiled in 609ms (1139 modules)
+ GET / 200 in 720ms
+ ✓ Compiled in 576ms (1139 modules)
+ GET / 200 in 602ms
+ ✓ Compiled in 574ms (1139 modules)
+ GET / 200 in 681ms
+ GET / 200 in 685ms
+ ✓ Compiled in 648ms (1139 modules)
+ ✓ Compiled in 546ms (1139 modules)
+ GET / 200 in 594ms
+ GET / 200 in 632ms
+ ✓ Compiled in 648ms (1139 modules)
+ GET / 200 in 703ms
+ GET / 200 in 641ms
+ ✓ Compiled in 571ms (1139 modules)
+ GET / 200 in 618ms
+ GET / 200 in 620ms
+ ✓ Compiled in 584ms (1139 modules)
+ GET / 200 in 646ms
+ GET / 200 in 593ms
+ ✓ Compiled in 549ms (1139 modules)
+ GET / 200 in 616ms
+ GET / 200 in 653ms
+ GET / 200 in 993ms
+ ○ Compiling /_error ...
+ ✓ Compiled /_error in 4.6s (2445 modules)
+ GET / 200 in 4015ms
+ GET / 500 in 5452ms
+ GET / 200 in 77ms
+ GET / 200 in 591ms
+ GET / 200 in 592ms
+ GET / 200 in 148ms
+ GET / 200 in 91ms
+ GET / 200 in 85ms
+ GET / 200 in 96ms
+ GET / 200 in 87ms
+ GET / 200 in 131ms
+ GET / 200 in 451ms
+ GET / 200 in 437ms
+ GET / 200 in 798ms
+ GET / 200 in 177ms
+ GET / 200 in 77ms
+ GET / 200 in 109ms
+ GET / 200 in 97ms
+ GET / 200 in 126ms
+ GET / 200 in 83ms

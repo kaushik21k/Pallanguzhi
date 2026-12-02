@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { generateToken, hashToken, resolveSeat, sanitizeRoom, verifyCsrf, type RoomRow } from "../src/lib/auth";
+import { generateToken, hashToken, matchRoomToken, readMatchPlayerId, resolveSeat, sanitizeRoom, signMatchPlayerSession, verifyCsrf, type RoomRow } from "../src/lib/auth";
 
 function makeRoom(overrides: Partial<RoomRow> = {}): RoomRow {
   const hostToken = generateToken();
@@ -64,8 +64,13 @@ describe("Player Authentication & Sanitization", () => {
     expect(resolveSeat(room, { code: "ABCD1234", token: guestToken })).toBe(1);
   });
 
-  it("strips all private IDs and token hashes from sanitized room responses", () => {
-    const room = makeRoom();
+  it("strips all private IDs and token hashes from sanitized room responses while exposing safe presence flags", () => {
+    const room = makeRoom({
+      heartbeat_host: new Date().toISOString(),
+      heartbeat_guest: new Date(Date.now() - 40_000).toISOString(),
+      rematch_host: true,
+      rematch_guest: false,
+    });
     const safe = sanitizeRoom(room, 0);
     const json = JSON.stringify(safe);
     expect(json).not.toContain("secret-host-uuid");
@@ -73,6 +78,12 @@ describe("Player Authentication & Sanitization", () => {
     expect(json).not.toContain("host_token_hash");
     expect(json).not.toContain("guest_token_hash");
     expect(safe.seat).toBe(0);
+    expect(safe.opponent_online).toBe(false);
+    expect(safe.rematch_host).toBe(true);
+    expect(safe.rematch_guest).toBe(false);
+
+    const safeGuest = sanitizeRoom(room, 1);
+    expect(safeGuest.opponent_online).toBe(true);
   });
 
   it("blocks cross-site POST requests via verifyCsrf", () => {
@@ -86,5 +97,19 @@ describe("Player Authentication & Sanitization", () => {
     });
     expect(verifyCsrf(sameOrigin)).toBe(true);
     expect(verifyCsrf(crossSite)).toBe(false);
+  });
+
+  it("accepts only signed stable matchmaking guest IDs", () => {
+    process.env.GUEST_SESSION_SECRET = "test-only-guest-session-secret";
+    const id = "45c5e31a-645c-49e2-bb38-12de0488a58d";
+    const token = signMatchPlayerSession(id);
+    const signature = token.split(".")[1];
+    const cookie = `pallanguzhi_match_player=${encodeURIComponent(token)}`;
+    expect(readMatchPlayerId(new Request("https://example.com", { headers: { cookie } }))).toBe(id);
+    expect(readMatchPlayerId(new Request("https://example.com", { headers: { cookie: cookie.replace(signature, "forged") } }))).toBeNull();
+    expect(signMatchPlayerSession(id)).toBe(token);
+    expect(matchRoomToken("ABCD1234", id)).toBe(matchRoomToken("ABCD1234", id));
+    expect(matchRoomToken("ABCD1234", id)).not.toBe(matchRoomToken("ABCD1234", "85c5e31a-645c-49e2-bb38-12de0488a58d"));
+    expect(matchRoomToken("ABCD1234", "85c5e31a-645c-49e2-bb38-12de0488a58d")).not.toBe(token);
   });
 });

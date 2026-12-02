@@ -1,0 +1,516 @@
+{
+  "testedAt": "2026-11-29T08:55:01.565Z",
+  "scope": "Local pass-and-play board and desktop layout only; no database writes or multiplayer backend exercised.",
+  "matrix": [
+    {
+      "browser": "chrome",
+      "version": "158.0.8127.88",
+      "width": 1920,
+      "height": 1080,
+      "errors": [],
+      "layout": {
+        "scrollWidth": 1920,
+        "viewportWidth": 1920,
+        "documentHeight": 1080,
+        "viewportHeight": 1080,
+        "stage": {
+          "x": 500,
+          "y": 348,
+          "width": 920,
+          "height": 461
+        },
+        "scoreboard": {
+          "x": 500,
+          "y": 206,
+          "width": 920,
+          "height": 76
+        },
+        "controls": {
+          "x": 565,
+          "y": 300,
+          "width": 790,
+          "height": 34
+        },
+        "pitCount": 14,
+        "pitsVisible": true
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "chrome",
+      "version": "158.0.8127.88",
+      "width": 1600,
+      "height": 900,
+      "errors": [],
+      "layout": {
+        "scrollWidth": 1600,
+        "viewportWidth": 1600,
+        "documentHeight": 963,
+        "viewportHeight": 900,
+        "stage": {
+          "x": 340,
+          "y": 348,
+          "width": 920,
+          "height": 461
+        },
+        "scoreboard": {
+          "x": 340,
+          "y": 206,
+          "width": 920,
+          "height": 76
+        },
+        "controls": {
+          "x": 405,
+          "y": 300,
+          "width": 790,
+          "height": 34
+        },
+        "pitCount": 14,
+        "pitsVisible": true
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "chrome",
+      "version": "158.0.8127.88",
+      "width": 1440,
+      "height": 900,
+      "errors": [],
+      "layout": {
+        "scrollWidth": 1440,
+        "viewportWidth": 1440,
+        "documentHeight": 963,
+        "viewportHeight": 900,
+        "stage": {
+          "x": 260,
+          "y": 348,
+          "width": 920,
+          "height": 461
+        },
+        "scoreboard": {
+          "x": 260,
+          "y": 206,
+          "width": 920,
+          "height": 76
+        },
+        "controls": {
+          "x": 325,
+          "y": 300,
+          "width": 790,
+          "height": 34
+        },
+        "pitCount": 14,
+        "pitsVisible": true
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "chrome",
+      "version": "158.0.8127.88",
+      "width": 1366,
+      "height": 768,
+      "errors": [],
+      "layout": {
+        "scrollWidth": 1366,
+        "viewportWidth": 1366,
+        "documentHeight": 924,
+        "viewportHeight": 768,
+        "stage": {
+          "x": 223,
+          "y": 337,
+          "width": 920,
+          "height": 461
+        },
+        "scoreboard": {
+          "x": 223,
+          "y": 195,
+          "width": 920,
+          "height": 76
+        },
+        "controls": {
+          "x": 288,
+          "y": 289,
+          "width": 790,
+          "height": 34
+        },
+        "pitCount": 14,
+        "pitsVisible": true
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "chrome",
+      "version": "158.0.8127.88",
+      "width": 1280,
+      "height": 720,
+      "errors": [],
+      "layout": {
+        "scrollWidth": 1280,
+        "viewportWidth": 1280,
+        "documentHeight": 922,
+        "viewportHeight": 720,
+        "stage": {
+          "x": 180,
+          "y": 335,
+          "width": 920,
+          "height": 461
+        },
+        "scoreboard": {
+          "x": 180,
+          "y": 193,
+          "width": 920,
+          "height": 76
+        },
+        "controls": {
+          "x": 245,
+          "y": 287,
+          "width": 790,
+          "height": 34
+        },
+        "pitCount": 14,
+        "pitsVisible": true
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "edge",
+      "version": "158.0.4370.45",
+      "width": 1920,
+      "height": 1080,
+      "errors": [],
+      "layout": {
+        "scrollWidth": 1920,
+        "viewportWidth": 1920,
+        "documentHeight": 1080,
+        "viewportHeight": 1080,
+        "stage": {
+          "x": 500,
+          "y": 348,
+          "width": 920,
+          "height": 461
+        },
+        "scoreboard": {
+          "x": 500,
+          "y": 206,
+          "width": 920,
+          "height": 76
+        },
+        "controls": {
+          "x": 565,
+          "y": 300,
+          "width": 790,
+          "height": 34
+        },
+        "pitCount": 14,
+        "pitsVisible": true
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "edge",
+      "version": "158.0.4370.45",
+      "width": 1600,
+      "height": 900,
+      "errors": [],
+      "layout": {
+        "scrollWidth": 1600,
+        "viewportWidth": 1600,
+        "documentHeight": 963,
+        "viewportHeight": 900,
+        "stage": {
+          "x": 340,
+          "y": 348,
+          "width": 920,
+          "height": 461
+        },
+        "scoreboard": {
+          "x": 340,
+          "y": 206,
+          "width": 920,
+          "height": 76
+        },
+        "controls": {
+          "x": 405,
+          "y": 300,
+          "width": 790,
+          "height": 34
+        },
+        "pitCount": 14,
+        "pitsVisible": true
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "edge",
+      "version": "158.0.4370.45",
+      "width": 1440,
+      "height": 900,
+      "errors": [],
+      "layout": {
+        "scrollWidth": 1440,
+        "viewportWidth": 1440,
+        "documentHeight": 963,
+        "viewportHeight": 900,
+        "stage": {
+          "x": 260,
+          "y": 348,
+          "width": 920,
+          "height": 461
+        },
+        "scoreboard": {
+          "x": 260,
+          "y": 206,
+          "width": 920,
+          "height": 76
+        },
+        "controls": {
+          "x": 325,
+          "y": 300,
+          "width": 790,
+          "height": 34
+        },
+        "pitCount": 14,
+        "pitsVisible": true
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "edge",
+      "version": "158.0.4370.45",
+      "width": 1366,
+      "height": 768,
+      "errors": [],
+      "layout": {
+        "scrollWidth": 1366,
+        "viewportWidth": 1366,
+        "documentHeight": 924,
+        "viewportHeight": 768,
+        "stage": {
+          "x": 223,
+          "y": 337,
+          "width": 920,
+          "height": 461
+        },
+        "scoreboard": {
+          "x": 223,
+          "y": 195,
+          "width": 920,
+          "height": 76
+        },
+        "controls": {
+          "x": 288,
+          "y": 289,
+          "width": 790,
+          "height": 34
+        },
+        "pitCount": 14,
+        "pitsVisible": true
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "edge",
+      "version": "158.0.4370.45",
+      "width": 1280,
+      "height": 720,
+      "errors": [],
+      "layout": {
+        "scrollWidth": 1280,
+        "viewportWidth": 1280,
+        "documentHeight": 922,
+        "viewportHeight": 720,
+        "stage": {
+          "x": 180,
+          "y": 335,
+          "width": 920,
+          "height": 461
+        },
+        "scoreboard": {
+          "x": 180,
+          "y": 193,
+          "width": 920,
+          "height": 76
+        },
+        "controls": {
+          "x": 245,
+          "y": 287,
+          "width": 790,
+          "height": 34
+        },
+        "pitCount": 14,
+        "pitsVisible": true
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "width": 1920,
+      "height": 1080,
+      "errors": [],
+      "layout": {
+        "scrollWidth": 1920,
+        "viewportWidth": 1920,
+        "documentHeight": 1080,
+        "viewportHeight": 1080,
+        "stage": {
+          "x": 500,
+          "y": 348,
+          "width": 920,
+          "height": 461
+        },
+        "scoreboard": {
+          "x": 500,
+          "y": 206,
+          "width": 920,
+          "height": 76
+        },
+        "controls": {
+          "x": 565,
+          "y": 300,
+          "width": 790,
+          "height": 34
+        },
+        "pitCount": 14,
+        "pitsVisible": true
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "width": 1600,
+      "height": 900,
+      "errors": [],
+      "layout": {
+        "scrollWidth": 1600,
+        "viewportWidth": 1600,
+        "documentHeight": 963,
+        "viewportHeight": 900,
+        "stage": {
+          "x": 340,
+          "y": 348,
+          "width": 920,
+          "height": 461
+        },
+        "scoreboard": {
+          "x": 340,
+          "y": 206,
+          "width": 920,
+          "height": 76
+        },
+        "controls": {
+          "x": 405,
+          "y": 300,
+          "width": 790,
+          "height": 34
+        },
+        "pitCount": 14,
+        "pitsVisible": true
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "width": 1440,
+      "height": 900,
+      "errors": [],
+      "layout": {
+        "scrollWidth": 1440,
+        "viewportWidth": 1440,
+        "documentHeight": 963,
+        "viewportHeight": 900,
+        "stage": {
+          "x": 260,
+          "y": 348,
+          "width": 920,
+          "height": 461
+        },
+        "scoreboard": {
+          "x": 260,
+          "y": 206,
+          "width": 920,
+          "height": 76
+        },
+        "controls": {
+          "x": 325,
+          "y": 300,
+          "width": 790,
+          "height": 34
+        },
+        "pitCount": 14,
+        "pitsVisible": true
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "width": 1366,
+      "height": 768,
+      "errors": [],
+      "layout": {
+        "scrollWidth": 1366,
+        "viewportWidth": 1366,
+        "documentHeight": 924,
+        "viewportHeight": 768,
+        "stage": {
+          "x": 223,
+          "y": 337,
+          "width": 920,
+          "height": 461
+        },
+        "scoreboard": {
+          "x": 223,
+          "y": 195,
+          "width": 920,
+          "height": 76
+        },
+        "controls": {
+          "x": 288,
+          "y": 289,
+          "width": 790,
+          "height": 34
+        },
+        "pitCount": 14,
+        "pitsVisible": true
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "width": 1280,
+      "height": 720,
+      "errors": [],
+      "layout": {
+        "scrollWidth": 1280,
+        "viewportWidth": 1280,
+        "documentHeight": 922,
+        "viewportHeight": 720,
+        "stage": {
+          "x": 180,
+          "y": 335,
+          "width": 920,
+          "height": 461
+        },
+        "scoreboard": {
+          "x": 180,
+          "y": 193,
+          "width": 920,
+          "height": 76
+        },
+        "controls": {
+          "x": 245,
+          "y": 287,
+          "width": 790,
+          "height": 34
+        },
+        "pitCount": 14,
+        "pitsVisible": true
+      },
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,5 +1,8 @@
 node_modules
 .next
+.next-manga-*/
 .env*
 !.env.example
 coverage
+
+.vercel

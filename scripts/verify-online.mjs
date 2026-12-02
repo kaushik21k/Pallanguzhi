@@ -1,25 +1,11 @@
 import { spawn } from "node:child_process";
 import crypto from "node:crypto";
-import fs from "node:fs";
-import path from "node:path";
 import { createClient } from "@supabase/supabase-js";
+import { testEnv } from "./disposable-test-env.mjs";
 
-const TEST_PROJECT_URL = "https://vgbprsgfptditpcrnwvz.supabase.co";
 const repoDir = process.cwd();
-const envLines = fs.readFileSync(path.join(repoDir, ".env.local"), "utf8").split(/\r?\n/).filter(Boolean);
-const env = Object.fromEntries(
-  envLines.map((l) => {
-    const idx = l.indexOf("=");
-    return [l.slice(0, idx), l.slice(idx + 1)];
-  })
-);
 
-if (env.NEXT_PUBLIC_SUPABASE_URL !== TEST_PROJECT_URL) {
-  console.error("REFUSED: NEXT_PUBLIC_SUPABASE_URL does not match the allowed test project.");
-  process.exit(1);
-}
-
-const db = createClient(env.NEXT_PUBLIC_SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, {
+const db = createClient(testEnv.NEXT_PUBLIC_SUPABASE_URL, testEnv.SUPABASE_SERVICE_ROLE_KEY, {
   auth: { persistSession: false, autoRefreshToken: false },
 });
 
@@ -46,7 +32,7 @@ async function api(route, { method = "POST", body, cookie, origin = BASE } = {})
 async function main() {
   const server = spawn("npx.cmd", ["next", "start", "-p", "3005"], {
     cwd: repoDir,
-    env: { ...process.env, ...env },
+    env: testEnv,
     stdio: "pipe",
     shell: true,
   });
@@ -121,6 +107,7 @@ async function main() {
     console.log(JSON.stringify(results, null, 2));
   } finally {
     server.kill();
+    process.exit(0);
   }
 }
 

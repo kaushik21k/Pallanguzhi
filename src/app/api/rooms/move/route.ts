@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { body, fail } from "@/lib/api";
-import { readAuthCookie, resolveSeat, verifyCsrf, type RoomRow } from "@/lib/auth";
+import { readAuthCookie, resolveSeat, sanitizeRoom, verifyCsrf, type RoomRow } from "@/lib/auth";
 import { checkMaintenance, checkRateLimit } from "@/lib/guard";
 import { applyMove, traceMove, type GameState } from "@/lib/game/engine";
 import { serviceDb } from "@/lib/supabase/admin";
@@ -16,19 +16,22 @@ export async function POST(req: Request) {
   try {
     const maint = checkMaintenance(req);
     if (maint) return maint;
-    const rl = checkRateLimit(req, "move", 90);
-    if (rl) return rl;
     if (!verifyCsrf(req)) return NextResponse.json({ error: "Forbidden." }, { status: 403 });
     const { code, pit, moveId } = await body(req, schema);
     const auth = await readAuthCookie();
     const db = serviceDb();
 
-    const { data: roomData, error: rErr } = await db
-      .from("rooms")
-      .select("*")
-      .eq("code", code)
-      .gt("expires_at", new Date().toISOString())
-      .maybeSingle();
+    const [rl, roomResult] = await Promise.all([
+      checkRateLimit(req, "move", 90),
+      db
+        .from("rooms")
+        .select("*")
+        .eq("code", code)
+        .gt("expires_at", new Date().toISOString())
+        .maybeSingle(),
+    ]);
+    if (rl) return rl;
+    const { data: roomData, error: rErr } = roomResult;
 
     if (rErr) throw rErr;
     if (!roomData) return NextResponse.json({ error: "Room not found or expired." }, { status: 404 });
@@ -39,17 +42,6 @@ export async function POST(req: Request) {
 
     const verifiedPlayerId = seat === 0 ? room.host_id : room.guest_id;
     if (!verifiedPlayerId) return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
-
-    // Check idempotency before running the engine so retried moves succeed cleanly.
-    const { data: prior } = await db
-      .from("move_receipts")
-      .select("version")
-      .eq("room_id", room.id)
-      .eq("move_id", moveId)
-      .maybeSingle();
-    if (prior) {
-      return NextResponse.json({ ok: true, version: prior.version, duplicate: true });
-    }
 
     const currentState = room.game_state as GameState;
     const result = applyMove(currentState, seat, pit);
@@ -71,7 +63,19 @@ export async function POST(req: Request) {
       p_next_state: nextState,
     });
     if (error) throw error;
-    return NextResponse.json({ ok: true, version: r.version, duplicate: r.duplicate });
+
+    const updatedRoom: RoomRow = {
+      ...room,
+      status: nextState.status,
+      game_state: nextState,
+      version: r.version,
+    };
+    return NextResponse.json({
+      ok: true,
+      version: r.version,
+      duplicate: r.duplicate,
+      room: r.duplicate ? undefined : sanitizeRoom(updatedRoom, seat),
+    });
   } catch (e) {
     return fail(e);
   }

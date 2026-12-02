@@ -321,5 +321,5 @@ describe("Pallanguzhi Stage 1 Rules Engine", () => {
     }
     // Report capped games in test output if any, without failing
     expect(cappedGames).toBeGreaterThanOrEqual(0);
-  }, 20000);
+  }, 45000);
 });

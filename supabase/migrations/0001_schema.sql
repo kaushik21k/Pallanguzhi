@@ -1,6 +1,24 @@
 create extension if not exists pgcrypto;
-create type public.match_status as enum ('waiting','playing','finished','abandoned');
-create table public.rooms (
+do $$
+begin
+ if not exists (
+   select 1 from pg_type t
+   join pg_namespace n on n.oid = t.typnamespace
+   where n.nspname = 'public' and t.typname = 'match_status'
+ ) then
+   create type public.match_status as enum ('waiting','playing','finished','abandoned');
+ elsif (
+   select array_agg(e.enumlabel::text order by e.enumsortorder)
+   from pg_enum e
+   join pg_type t on t.oid = e.enumtypid
+   join pg_namespace n on n.oid = t.typnamespace
+   where n.nspname = 'public' and t.typname = 'match_status'
+ ) is distinct from array['waiting','playing','finished','abandoned']::text[] then
+   raise exception 'public.match_status exists with unexpected enum values';
+ end if;
+end;
+$$;
+create table if not exists public.rooms (
  id uuid primary key default gen_random_uuid(), code text unique not null,
  visibility text not null check (visibility in ('private','public')),
  status public.match_status not null default 'waiting', game_state jsonb not null,
@@ -9,16 +27,16 @@ create table public.rooms (
  heartbeat_host timestamptz, heartbeat_guest timestamptz,
  created_at timestamptz not null default now(), updated_at timestamptz not null default now()
 );
-create table public.matchmaking_queue (
+create table if not exists public.matchmaking_queue (
  player_id uuid primary key, player_name text not null, enqueued_at timestamptz not null default now()
 );
-create table public.move_receipts (
+create table if not exists public.move_receipts (
  room_id uuid not null references public.rooms(id) on delete cascade,
  move_id uuid not null, player_id uuid not null, version bigint not null,
  created_at timestamptz not null default now(), primary key(room_id,move_id)
 );
-create index rooms_expiry on public.rooms(expires_at);
-create index queue_order on public.matchmaking_queue(enqueued_at);
+create index if not exists rooms_expiry on public.rooms(expires_at);
+create index if not exists queue_order on public.matchmaking_queue(enqueued_at);
 
 -- Browser roles cannot read or mutate game, queue, or move records. All actions go through
 -- Next.js route handlers using SUPABASE_SERVICE_ROLE_KEY on the server only.

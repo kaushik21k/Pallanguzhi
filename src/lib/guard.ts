@@ -1,12 +1,22 @@
 import crypto from "node:crypto";
 import { NextResponse } from "next/server";
+import { serviceDb } from "@/lib/supabase/admin";
 
-const buckets = new Map<string, { count: number; resetAt: number }>();
-
-function getClientIp(req: Request): string {
+function getTrustedClientIp(req: Request): string {
+  const vercel = req.headers.get("x-vercel-forwarded-for");
+  if (vercel) return vercel.split(",")[0].trim();
+  const cf = req.headers.get("cf-connecting-ip");
+  if (cf) return cf.trim();
+  const real = req.headers.get("x-real-ip");
+  if (real) return real.trim();
   const fwd = req.headers.get("x-forwarded-for");
   if (fwd) return fwd.split(",")[0].trim();
-  return req.headers.get("x-real-ip") || "local";
+  return "local";
+}
+
+function hashRateLimitKey(scope: string, ip: string): string {
+  const secret = process.env.RATE_LIMIT_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY || "local-dev-secret";
+  return crypto.createHmac("sha256", secret).update(`${scope}:${ip}`).digest("hex");
 }
 
 /**
@@ -32,25 +42,30 @@ export function checkMaintenance(req: Request): NextResponse | null {
 }
 
 /**
- * Basic per-IP sliding-window rate limiter for API routes.
+ * Shared, atomic Supabase-backed rate limiter (keyed HMAC-SHA256 hash, no raw IP stored).
  * Returns 429 Too Many Requests if the limit is exceeded.
  */
-export function checkRateLimit(req: Request, scope: string, maxRequests = 60, windowMs = 60_000): NextResponse | null {
-  const now = Date.now();
-  if (buckets.size > 2000) {
-    for (const [k, v] of buckets) {
-      if (v.resetAt <= now) buckets.delete(k);
+export async function checkRateLimit(
+  req: Request,
+  scope: string,
+  maxRequests = 60,
+  windowMs = 60_000
+): Promise<NextResponse | null> {
+  try {
+    const keyHash = hashRateLimitKey(scope, getTrustedClientIp(req));
+    const { data: allowed, error } = await serviceDb().rpc("check_rate_limit", {
+      p_key_hash: keyHash,
+      p_max: maxRequests,
+      p_window_ms: windowMs,
+    });
+    if (error || allowed === null || allowed === undefined) {
+      return NextResponse.json({ error: "Service temporarily unavailable." }, { status: 503 });
     }
-  }
-  const key = `${scope}:${getClientIp(req)}`;
-  const entry = buckets.get(key);
-  if (!entry || entry.resetAt <= now) {
-    buckets.set(key, { count: 1, resetAt: now + windowMs });
+    if (allowed === false) {
+      return NextResponse.json({ error: "Too many requests. Please slow down." }, { status: 429 });
+    }
     return null;
+  } catch {
+    return NextResponse.json({ error: "Service temporarily unavailable." }, { status: 503 });
   }
-  entry.count++;
-  if (entry.count > maxRequests) {
-    return NextResponse.json({ error: "Too many requests. Please slow down." }, { status: 429 });
-  }
-  return null;
 }

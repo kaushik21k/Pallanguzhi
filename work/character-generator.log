@@ -1,0 +1,26 @@
+D:\pallanguzhi-online\scripts\generate-pallanguzhi-characters.py:26: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+15:53:21 | INFO: Starting glTF 2.0 export
+15:53:21 | INFO: Extracting primitive: Sphere
+15:53:21 | INFO: Primitives created: 10
+15:53:23 | INFO: Finished glTF 2.0 export in 2.638962984085083 s
+
+15:53:23 | INFO: Starting glTF 2.0 export
+15:53:24 | INFO: Extracting primitive: Sphere.064
+15:53:24 | INFO: Primitives created: 11
+15:53:27 | INFO: Finished glTF 2.0 export in 3.2353663444519043 s
+
+15:53:27 | INFO: Starting glTF 2.0 export
+15:53:27 | INFO: Extracting primitive: Sphere.139
+15:53:27 | INFO: Primitives created: 12
+15:53:30 | INFO: Finished glTF 2.0 export in 3.161226272583008 s
+00:23.391  reports          | WARNING Path 'C:\Program Files\Blender Foundation\Blender 5.3\5.3\datafiles\assets\brushes\essentials_brushes-gp_draw.blend' cannot be made relative for Material 'Dots Stroke'
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+00:23.391  reports          | WARNING Path 'C:\Program Files\Blender Foundation\Blender 5.3\5.3\datafiles\assets\brushes\essentials_brushes-gp_draw.blend' cannot be made relative for Material 'Material'
+
+Info: Saved as "pallanguzhi_character_studio.blend"
+Generated Pallanguzhi GLB character prototypes: D:\pallanguzhi-online\public\characters\male.glb, D:\pallanguzhi-online\public\characters\female.glb, D:\pallanguzhi-online\public\characters\ammachi.glb
+
+Blender quit
