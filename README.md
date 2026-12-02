@@ -1,68 +1,174 @@
 # Pallanguzhi Online
 
-A desktop-focused Next.js and Supabase browser game with private invite rooms and public 1v1 matchmaking. The layout adapts when desktop browser windows are resized and supports keyboard-accessible play. Players use guest names; no Supabase Auth account is required. HttpOnly cookies preserve signed matchmaking identity and room access across refreshes.
+Pallanguzhi Online is a Next.js 15 browser game for the traditional South Indian mancala game Pallanguzhi. It includes local pass-and-play, a five-level computer opponent, private invite rooms, public 1-v-1 matchmaking, and a project-selected set of five-seed rules.
 
-## Selected rules
+## Features
 
-The UI discloses the selected documented Tamil five-seed interpretation: 14 pits, 5 seeds per pit, anticlockwise sowing, relay pickup when the hand empties and the next pit has seeds, capture across an empty pit, and immediate four-seed pasu collection for the pit owner. At round end, remaining seeds are counted for each row; players with enough captured seeds refill their pits and play another round, while unfilled pits stay closed. The match ends when a player cannot refill at least one pit. Regional rules vary; burnt-pit play is outside this version.
+- 14-pit, 70-seed five-seed game setup
+- Anticlockwise sowing and relay pickup
+- Pasu capture, empty-pit capture, multi-round refill, and closed-pit rounds
+- Five AI levels: Easy, Casual, Medium, Hard, and Expert
+- Local pass-and-play and coached tutorial
+- Private room codes and public matchmaking
+- Guest sessions with no account required
+- Tamil and English interfaces
+- PixiJS 2D board, optional illustrated 3D presentation, and an accessible DOM board
+- Move animation, sound effects, ambient music, and reduced-motion support
+- Match history, profiles, achievements, leaderboards, friends, and tournaments UI
 
-## Board presentation
+The rules implemented by this project are documented in [How to Play](docs/REFERENCE_REVERSE_ENGINEERING.md) and the in-app rules page.
 
-The game board uses an original PixiJS rosewood illustration with carved pit shading, brass detailing, and reusable illustrated Manjadi, Puli Kottai, and Sozhi textures. Board highlights and capture/Pasu effects follow the move trace from the rules engine. Choose **Normal**, **Fast**, or **Skip** for move playback, use the fast-forward control during a move, and adjust synthesized sound effects and ambient music with the volume slider. The header sound button mutes playback. Reduced-motion preferences skip move animation. The board has a labelled, keyboard-operable HTML fallback beneath the Pixi canvas.
+## Stack
 
-## Character dialogue and welcome intro
+- Next.js 15 and React 19
+- TypeScript
+- Supabase Postgres
+- PixiJS and GSAP
+- Vitest and Playwright
+- Vercel-compatible server routes
 
-The first page visit opens a short, skippable GSAP welcome animation with an original rosewood board, illustrated seeds, the existing Ammachi portrait, and a Tamil title. It transitions into the existing game menu and does not replay when returning from a game. Browsers that request reduced motion bypass the animation. During play, Ammachi's manga-style speech bubble reacts to AI thinking, accepted moves, captures and Pasu, round changes, and final results. Use **Dialogue on/off** in the header to hide or restore the character commentary; the choice is remembered in this browser. The dialogue preference is separate from sound volume and does not affect game state or online synchronization.
+The deterministic rules engine is in `src/lib/game/engine.ts`. It is shared by local play, AI search, tests, and server-side move validation.
 
-The intro and dialogue artwork are rendered locally in React/CSS, so they do not depend on remote image or audio downloads. QA screenshots for the intro and desktop viewport sizes are stored in `artifacts/manga-splash-qa/`.
+## Requirements
 
-## Run locally
+- Node.js 20.9 or later
+- npm
+- A Supabase project for online rooms
 
-1. Install Node.js 20.9+ and npm.
-2. `npm install`
-3. Copy `.env.example` to `.env.local` and fill the Supabase URL, anon key, service role key, and a random `GUEST_SESSION_SECRET` (at least 32 bytes).
-4. Review [the deployment checklist](docs/DEPLOYMENT_CHECKLIST.md) and reconcile migration history before applying SQL. The migration directory currently has duplicate `0006` and `0007` prefixes; do not apply migrations blindly to an existing database.
-5. `npm run dev` and open http://localhost:3000.
-6. Verify using `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build`.
+## Local setup
 
-## Browser E2E
+1. Install dependencies:
 
-After building, run `node scripts/e2e-browser.mjs` to exercise local play, tutorial, AI, private invite/reconnect, and random matchmaking in Playwright. The script refuses to run unless `.env.local` points to its configured Supabase test project. It creates and leaves test rooms and saves screenshots under `artifacts/e2e/`.
+   ```bash
+   npm install
+   ```
+
+2. Create the local environment file:
+
+   ```bash
+   copy .env.example .env.local
+   ```
+
+3. Set the Supabase URL and keys in `.env.local`:
+
+   ```text
+   NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+   SUPABASE_SERVICE_ROLE_KEY=your-server-only-service-role-key
+   GUEST_SESSION_SECRET=replace-with-a-random-secret-of-at-least-32-bytes
+   ```
+
+   Generate a separate, high-entropy guest-session secret for production. Never expose `SUPABASE_SERVICE_ROLE_KEY` or `GUEST_SESSION_SECRET` through a `NEXT_PUBLIC_` variable.
+
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+   Open `http://localhost:3000`.
 
 ## Supabase setup
 
-Create a Supabase project, then copy its Project URL, anon/publishable key, and service_role/secret key into environment variables. The service role key is server-only and must never use a `NEXT_PUBLIC_` prefix. Execute the SQL migrations under `supabase/migrations` in numeric order. RLS is enabled and browser roles have no table privileges; route handlers use the service key. Configure a scheduled Supabase Cron invocation of `select public.cleanup_expired_rooms();` once per minute to expire abandoned matches promptly. The client polls the authoritative room API for refresh recovery and state synchronization.
+Create a Supabase project and add its URL and keys to `.env.local`.
+
+Review and reconcile the migration history before applying SQL to an existing database. The migration directory contains duplicate `0006`, `0007`, and `0008` prefixes, and migrations must not be renamed or edited after Supabase has applied them.
+
+For a new database, inspect `supabase/migrations/` and use a reviewed migration process rather than blindly concatenating or replaying migration files. The important migration sequence includes:
+
+- `0001_schema.sql` through `0011_community_profiles.sql`
+- `0010_atomic_rematch.sql`
+- `0009_grace_aware_heartbeat_cleanup.sql`
+
+Configure Supabase Cron to run this command once per minute:
+
+```sql
+select public.cleanup_expired_rooms();
+```
+
+The cleanup policy waits until both players miss the heartbeat grace period before abandoning a room.
+
+## Commands
+
+```bash
+npm run dev          # Start the Next.js development server
+npm run lint         # Run ESLint
+npm run typecheck    # Run TypeScript checks
+npm test             # Run Vitest unit tests
+npm run build        # Create an optimized production build
+npm start            # Start a built application
+```
+
+The database integration script has an explicit disposable-project safeguard:
+
+```bash
+npm run test:database
+```
+
+It refuses to run unless the dedicated disposable Supabase variables are configured and confirmed. See [`.env.example`](.env.example) and [the database concurrency report](docs/DATABASE_CONCURRENCY_REPORT.md).
+
+## Browser E2E
+
+After creating a production build, run:
+
+```bash
+node scripts/e2e-browser.mjs
+```
+
+The browser script is restricted to the configured Supabase test project. It creates temporary rooms and writes screenshots to `artifacts/e2e/`.
+
+The repository also contains additional browser and visual QA scripts under `scripts/` and recorded screenshots under `artifacts/`.
 
 ## Vercel deployment
 
-1. Push this folder to a GitHub repository.
-2. In Vercel, import the repository. Use the Next.js framework preset and the project root.
-3. Add `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and a random `GUEST_SESSION_SECRET` under Project Settings → Environment Variables for Production, Preview, and Development as appropriate. Keep both server secrets private; do not use a `NEXT_PUBLIC_` prefix.
-4. Deploy. Check the build logs, then open the production URL in two separate browsers and test invite join, turns, refresh resume, rematch, and matchmaking.
-5. Run the cleanup schedule in Supabase as described above.
+1. Push the repository to GitHub.
+2. Import it into Vercel with the Next.js preset.
+3. Configure these environment variables:
 
-## Architecture and security notes
+   | Variable | Scope | Purpose |
+   | --- | --- | --- |
+   | `NEXT_PUBLIC_SUPABASE_URL` | Public | Supabase project URL |
+   | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Public | Supabase public/anon key |
+   | `SUPABASE_SERVICE_ROLE_KEY` | Server only | Server route access; never expose publicly |
+   | `GUEST_SESSION_SECRET` | Server only | Signed guest identity and session secret |
 
-`src/lib/game/engine.ts` is a deterministic pure rules reducer shared by the AI, server handlers, and tests. The move API computes the next state on the server and delegates its commit to a Postgres transaction which locks the room, validates player membership, turn, and version, and records a unique move receipt. RLS prevents browser table access. The service key is used only in server route handlers. SQL row locking serializes moves and the version field protects against stale writes. Matchmaking guest IDs are held in signed HttpOnly cookies so repeat polls can find the same queue entry and room. Room actions use a separate random HttpOnly bearer cookie whose hash is stored in the room.
+4. Verify the Supabase migration ledger and apply only reviewed, pending migrations.
+5. Configure room cleanup Cron and confirm its schedule.
+6. Deploy, then test private rooms, matchmaking, refresh recovery, moves, and rematches in two separate browsers.
 
-## Current limitations
+Use the [desktop deployment checklist](docs/DEPLOYMENT_CHECKLIST.md) for the release process.
 
-This guest mode has no account recovery; a guest who loses browser cookies can lose access to an active room. Add abuse moderation, monitoring, backup/restore checks, and an operational realtime/queue strategy before large public use. The matchmaking pair operation is transactional; participants poll and claim their room through their signed guest session. The cleanup job abandons a game only after both seats have missed the two-minute heartbeat grace period. Room rows expire after 24 hours and can be cleaned with the scheduled Supabase Cron invocation described above. Rematch resets the existing room to waiting; both players must rejoin the same code.
+## Architecture and security
 
-The free local computer opponent has five strengths: Easy (random), Casual (one-ply), Medium (two-ply), Hard (three-ply), and Expert (four-ply). Search uses alpha-beta pruning and the same multi-round rules reducer.
+- Server route handlers are the move authority. Browser clients do not receive table privileges.
+- `src/lib/game/engine.ts` produces deterministic next states.
+- SQL move commits use expected-version checks, row locks, membership validation, and idempotent move receipts.
+- Room bearer cookies contain random tokens; the database stores their hashes.
+- Guest-matchmaking identity uses a signed HttpOnly cookie.
+- Client synchronization currently uses API polling rather than Supabase Realtime subscriptions.
+- The service-role key is used only by server route handlers.
 
-## Production hardening and Phase 3
+## Launch status
 
-The match result card shows the authoritative winner/draw, final captured scores, total collected seeds, move count, and round count; rematches require both online players to agree. The final rematch step uses the atomic `request_pallanguzhi_rematch` RPC. Apply `supabase/migrations/0010_atomic_rematch.sql` before deploying this route update. The `/phase-3-fixtures` visual QA route is hidden unless `PHASE3_VISUAL_FIXTURES=1` is set on a test server; it contains explicitly illustrative data and is not a gameplay state.
+The project is not yet cleared for an open public beta. The source-level implementation and local browser checks pass, but hosted database concurrency, migration deployment, rematch RPC availability, cleanup scheduling, backups, monitoring, and recovery need to be verified against a confirmed disposable or staging project.
 
-See [the Phase 3 report](docs/PHASE_3_IMPLEMENTATION_REPORT.md) for verified checks, desktop screenshots, benchmark conditions, and remaining risks. See [the production hardening guide](docs/PRODUCTION_HARDENING.md) for migration, secrets, cleanup scheduling, backups, monitoring, and recovery steps. To reproduce desktop screenshots at the five supported reference sizes, run `node scripts/capture-phase3.mjs` after building; screenshots are saved under `artifacts/phase-3/desktop/`.
+Before announcing a public beta:
 
-For beta launch status, see the [public beta readiness assessment](docs/PUBLIC_BETA_READINESS.md), [database concurrency report](docs/DATABASE_CONCURRENCY_REPORT.md), [security review](docs/SECURITY_REVIEW.md), and [desktop deployment checklist](docs/DEPLOYMENT_CHECKLIST.md). The assessment records outstanding database verification; a passing build alone does not clear production launch.
+- reconcile and verify the remote Supabase migration ledger;
+- verify `request_pallanguzhi_rematch` and its function grants;
+- run the destructive database concurrency checks on a disposable project;
+- complete two-browser rematch and timeout tests;
+- configure cleanup, backups, monitoring, support, and incident ownership.
 
-The Phase 4.1 investigation and desktop browser matrix are recorded in [the blocker resolution report](docs/PHASE_4_1_BLOCKER_RESOLUTION.md). `npm run test:database` is reserved for an explicitly confirmed disposable Supabase project and refuses to connect without its safeguards.
+See [Public Beta Readiness](docs/PUBLIC_BETA_READINESS.md) for the current assessment and [Production Hardening](docs/PRODUCTION_HARDENING.md) for operational guidance.
 
-## Verification
+## Project documentation
 
-Run the four commands above before calling a deployment production-ready. Configure a real Supabase project and complete the two-browser smoke checks before launch; this repository cannot verify external credentials or hosted configuration.
-#   P a l l a n g u z h i  
- 
+- [Reference rules and reverse engineering](docs/REFERENCE_REVERSE_ENGINEERING.md)
+- [Technical audit](docs/PROJECT_TECHNICAL_AUDIT.md)
+- [Deployment checklist](docs/DEPLOYMENT_CHECKLIST.md)
+- [Database concurrency report](docs/DATABASE_CONCURRENCY_REPORT.md)
+- [Production hardening](docs/PRODUCTION_HARDENING.md)
+- [Public beta readiness](docs/PUBLIC_BETA_READINESS.md)
+- [Security review](docs/SECURITY_REVIEW.md)
+- [Visual implementation report](docs/VISUAL_IMPLEMENTATION_REPORT.md)
